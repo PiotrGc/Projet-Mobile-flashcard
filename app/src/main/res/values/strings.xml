@@ -1,3 +1,54 @@
 <resources>
-    <string name="app_name">Projet-Mobile---flashcard</string>
+    <string name="app_name">FlashRévise</string>
+
+    <!-- Titres des écrans (en révision, le titre est le nom du paquet) -->
+    <string name="titre_accueil">FlashRévise</string>
+    <string name="titre_ajout_carte">Ajouter une carte</string>
+    <string name="titre_fin">Révision terminée</string>
+
+    <!-- MainActivity : liste des paquets -->
+    <string name="nombre_paquets">%1$d paquets à réviser</string>
+    <string name="nombre_cartes">%1$d cartes</string>
+    <string name="meilleur_score">%1$d/%2$d</string>
+    <string name="paquet_nouveau">Nouveau</string>
+    <string name="bouton_ajouter_carte">+ Ajouter une carte</string>
+
+    <!-- Noms des paquets -->
+    <string name="paquet_java">Java : bases de la POO</string>
+    <string name="paquet_anglais">Anglais : vocabulaire</string>
+    <string name="paquet_histoire_art">Histoire de l\'art</string>
+    <string name="paquet_reseaux">Réseaux : modèle OSI</string>
+
+    <!-- RevisionActivity -->
+    <string name="compteur_cartes">Carte %1$d sur %2$d</string>
+    <string name="score_actuel">Score : %1$d</string>
+    <string name="libelle_question_carte">QUESTION</string>
+    <string name="libelle_votre_reponse">Votre réponse</string>
+    <string name="indice_votre_reponse">Saisissez votre réponse</string>
+    <string name="bouton_valider">Valider</string>
+    <string name="bouton_carte_suivante">Carte suivante</string>
+    <string name="bonne_reponse">✓ Bonne réponse !</string>
+    <string name="mauvaise_reponse">✗ Mauvaise réponse. Il fallait répondre : %1$s</string>
+
+    <!-- Fin de la révision -->
+    <string name="score_final">Votre score : %1$d sur %2$d</string>
+    <string name="bouton_voir_score">Voir le score</string>
+    <string name="bouton_retour_liste">Retour à la liste</string>
+
+    <!-- AjoutCarteActivity : formulaire -->
+    <string name="libelle_paquet">Paquet</string>
+    <string name="libelle_question">Question</string>
+    <string name="libelle_reponse">Réponse</string>
+    <string name="indice_question">Saisissez la question</string>
+    <string name="indice_reponse">Saisissez la réponse</string>
+    <string name="bouton_enregistrer_carte">Enregistrer la carte</string>
+    <string name="carte_enregistree">Carte ajoutée au paquet %1$s</string>
+
+    <!-- Messages d'erreur -->
+    <string name="erreur_question_vide">Écrivez d\'abord la question</string>
+    <string name="erreur_reponse_vide">Écrivez d\'abord la réponse</string>
+    <string name="erreur_votre_reponse_vide">Écrivez d\'abord votre réponse</string>
+
+    <!-- Accessibilité -->
+    <string name="description_retour">Retour</string>
 </resources>
