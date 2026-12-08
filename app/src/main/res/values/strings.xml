@@ -19,6 +19,14 @@
     <string name="paquet_histoire_art">Histoire de l\'art</string>
     <string name="paquet_reseaux">Réseaux : modèle OSI</string>
 
+    <!-- Liste des paquets proposés dans le formulaire d'ajout -->
+    <string-array name="liste_paquets">
+        <item>@string/paquet_java</item>
+        <item>@string/paquet_anglais</item>
+        <item>@string/paquet_histoire_art</item>
+        <item>@string/paquet_reseaux</item>
+    </string-array>
+
     <!-- RevisionActivity -->
     <string name="compteur_cartes">Carte %1$d sur %2$d</string>
     <string name="score_actuel">Score : %1$d</string>

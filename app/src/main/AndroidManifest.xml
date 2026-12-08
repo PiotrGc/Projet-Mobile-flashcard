@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ProjetMobileflashcard">
         <activity
+            android:name=".RevisionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AjoutCarteActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
