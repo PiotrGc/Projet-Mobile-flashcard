@@ -9,6 +9,9 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class RevisionActivity extends AppCompatActivity {
+    public static final String EXTRA_NOM = "nom";
+    public static final String EXTRA_QUESTIONS = "questions";
+    public static final String EXTRA_REPONSES = "reponses";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

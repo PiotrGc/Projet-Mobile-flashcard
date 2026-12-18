@@ -17,6 +17,13 @@
         android:textSize="24sp"
         android:textStyle="bold" />
 
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPaquets"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:listitem="@layout/item_paquet" />
+
     <Button
         android:id="@+id/btnAjouterCarte"
         android:layout_width="match_parent"
