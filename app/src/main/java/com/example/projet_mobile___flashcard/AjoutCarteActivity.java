@@ -35,12 +35,10 @@ public class AjoutCarteActivity extends AppCompatActivity {
     }
 
     private void enregistrerCarte() {
-        // 1. Lire les champs du formulaire
         String question = etQuestion.getText().toString().trim();
         String reponse = etReponse.getText().toString().trim();
         String paquet = spPaquet.getSelectedItem().toString();
 
-        // 2. Refuser un champ obligatoire vide
         if (question.isEmpty()) {
             Toast.makeText(this, R.string.erreur_question_vide, Toast.LENGTH_SHORT).show();
             return;
@@ -50,7 +48,8 @@ public class AjoutCarteActivity extends AppCompatActivity {
             return;
         }
 
-        // 3. Tout est correct : confirmation (l'enregistrement réel viendra en séance 2)
+        Stockage.ajouter(this, paquet, new Carte(question, reponse));
         Toast.makeText(this, getString(R.string.carte_enregistree, paquet), Toast.LENGTH_SHORT).show();
+        finish();
     }
 }
