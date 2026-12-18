@@ -7,8 +7,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
+    private final ArrayList<Paquet> paquets = new ArrayList<>();
+    private PaquetAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +26,14 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // Les 5 paquets d'exemple
+        paquets.addAll(Paquet.creerExemples());
+
+        // La liste : un paquet par ligne, de haut en bas
+        RecyclerView rvPaquets = findViewById(R.id.rvPaquets);
+        rvPaquets.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new PaquetAdapter(paquets);
+        rvPaquets.setAdapter(adapter);
     }
 }
