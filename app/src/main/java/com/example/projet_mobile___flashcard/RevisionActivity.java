@@ -11,6 +11,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.content.SharedPreferences;
 
 public class RevisionActivity extends AppCompatActivity {
     public static final String EXTRA_NOM = "nom";
@@ -20,7 +21,7 @@ public class RevisionActivity extends AppCompatActivity {
     private String nom;
     private String[] questions;
     private String[] reponses;
-    private int position = 0;  // carte affichée, à partir de 0
+    private int position = 0;
     private int score = 0;
 
     private TextView tvNomPaquet;
@@ -30,8 +31,8 @@ public class RevisionActivity extends AppCompatActivity {
     private EditText etReponse;
     private TextView tvResultat;
     private Button btnValider;
-    private boolean carteValidee = false;  // la carte affichée a-t-elle déjà été validée ?
-    private boolean scoreAffiche = false;  // l'écran de fin est-il affiché ?
+    private boolean carteValidee = false;
+    private boolean scoreAffiche = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,18 +45,18 @@ public class RevisionActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Lire les 3 extras envoyés par la liste
+
         nom = getIntent().getStringExtra(EXTRA_NOM);
         questions = getIntent().getStringArrayExtra(EXTRA_QUESTIONS);
         reponses = getIntent().getStringArrayExtra(EXTRA_REPONSES);
 
-        // Si le paquet est vide, on ferme l'écran (évite un plantage)
+
         if (questions == null || questions.length == 0) {
             finish();
             return;
         }
 
-        // Retrouver les vues du layout
+
         tvNomPaquet = findViewById(R.id.tvNomPaquet);
         tvCompteur = findViewById(R.id.tvCompteur);
         tvScore = findViewById(R.id.tvScore);
@@ -64,13 +65,13 @@ public class RevisionActivity extends AppCompatActivity {
         tvResultat = findViewById(R.id.tvResultat);
         btnValider = findViewById(R.id.btnValider);
 
-        // Un seul bouton, son action dépend de l'état
+
         btnValider.setOnClickListener(v -> boutonClique());
 
         afficherCarte();
     }
 
-    // Affiche la carte n° position, le compteur et le score
+
     private void afficherCarte() {
         tvNomPaquet.setText(nom);
         tvQuestion.setText(questions[position]);
@@ -78,7 +79,7 @@ public class RevisionActivity extends AppCompatActivity {
         tvScore.setText(getString(R.string.score_actuel, score));
     }
 
-    // Choisit l'action selon l'état de l'écran
+
     private void boutonClique() {
         if (scoreAffiche) {
             finish();
@@ -91,7 +92,7 @@ public class RevisionActivity extends AppCompatActivity {
         }
     }
 
-    // Vérifie la réponse tapée
+
     private void valider() {
         String saisie = etReponse.getText().toString().trim();
         if (saisie.isEmpty()) {
@@ -108,7 +109,7 @@ public class RevisionActivity extends AppCompatActivity {
         }
         tvScore.setText(getString(R.string.score_actuel, score));
 
-        // La carte est validée : elle ne peut plus être comptée deux fois
+
         carteValidee = true;
         if (position < questions.length - 1) {
             btnValider.setText(R.string.bouton_carte_suivante);
@@ -117,7 +118,7 @@ public class RevisionActivity extends AppCompatActivity {
         }
     }
 
-    // Passe à la carte suivante
+
     private void carteSuivante() {
         position = position + 1;
         carteValidee = false;
@@ -128,7 +129,15 @@ public class RevisionActivity extends AppCompatActivity {
     }
 
 
+
     private void voirScore() {
+
+        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        int ancien = prefs.getInt("meilleur_" + nom, -1);
+        if (score > ancien) {
+            prefs.edit().putInt("meilleur_" + nom, score).apply();
+        }
+
         tvResultat.setText(getString(R.string.score_final, score, questions.length));
         btnValider.setText(R.string.bouton_retour_liste);
         scoreAffiche = true;
