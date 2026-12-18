@@ -47,7 +47,6 @@ public class AjoutCarteActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.erreur_reponse_vide, Toast.LENGTH_SHORT).show();
             return;
         }
-
         Stockage.ajouter(this, paquet, new Carte(question, reponse));
         Toast.makeText(this, getString(R.string.carte_enregistree, paquet), Toast.LENGTH_SHORT).show();
         finish();
