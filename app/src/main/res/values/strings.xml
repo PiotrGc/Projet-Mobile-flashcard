@@ -18,6 +18,7 @@
     <string name="paquet_anglais">Anglais : vocabulaire</string>
     <string name="paquet_histoire_art">Histoire de l\'art</string>
     <string name="paquet_reseaux">Réseaux : modèle OSI</string>
+    <string name="paquet_python">Python : les bases</string>
 
     <!-- Liste des paquets proposés dans le formulaire d'ajout -->
     <string-array name="liste_paquets">
@@ -25,6 +26,7 @@
         <item>@string/paquet_anglais</item>
         <item>@string/paquet_histoire_art</item>
         <item>@string/paquet_reseaux</item>
+        <item>@string/paquet_python</item>
     </string-array>
 
     <!-- RevisionActivity -->
