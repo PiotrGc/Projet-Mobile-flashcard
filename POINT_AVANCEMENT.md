@@ -2,6 +2,8 @@
 
 | Question | Notre réponse |
 |---|---|
-| Ce qui fonctionne déjà (à montrer sur l'émulateur) | Écran de révision carte par carte : la question s'affiche, on tape la réponse, l'application dit si elle est juste, le score augmente, écran de fin avec le score. Le meilleur score de chaque paquet est sauvegardé avec SharedPreferences. |
-| Prochaine étape | Fusionner les 3 branches dans main, tester l'application d'un bout à l'autre sur l'émulateur (champ vide, rotation, fermeture et relance), puis finitions et scénario de démonstration. |
+| Ce qui fonctionne déjà (à montrer sur l'émulateur) | La liste des 5 paquets avec le nombre de cartes et le meilleur score. Un clic ouvre la révision carte par carte : on tape la réponse, l'application dit si elle est juste, le score augmente, écran de fin avec le score. Le meilleur score de chaque paquet est sauvegardé (SharedPreferences). Le formulaire refuse un champ vide et enregistre la carte, qui reste après un redémarrage. La carte et le score sont conservés pendant une rotation de l'écran de révision. Les 3 branches sont fusionnées dans main. |
+| Ce qui bloque, ou ce qui inquiète | [à compléter d'après les tests : par exemple la rotation en paysage sur le formulaire et la révision, où le bouton risque de sortir de l'écran] |
+| Questions techniques (2 maximum, précises) | 1. En paysage, le bouton de l'écran de révision n'est plus visible. Nous pensons entourer le layout d'un ScrollView : est-ce la bonne solution à notre niveau ? 2. Les cartes ajoutées sont stockées dans un seul texte JSON dans SharedPreferences : est-ce acceptable pour la soutenance ? |
+| Prochaine étape | Terminer les tests sur l'émulateur (champ vide, rotation de chaque écran, fermeture et relance), corriger les problèmes trouvés, puis finitions et scénario de démonstration. |
 | Qui fait quoi d'ici la séance 3 | Rabah : finitions visuelles (marges, tailles de texte) et textes dans strings.xml. Piotr : contraintes techniques restantes. Minh : tests utilisateur sur chaque écran et scénario de la démonstration (3 minutes maximum). |
