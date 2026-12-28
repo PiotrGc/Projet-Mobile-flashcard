@@ -5,7 +5,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -67,10 +67,34 @@ public class RevisionActivity extends AppCompatActivity {
 
 
         btnValider.setOnClickListener(v -> boutonClique());
+        if (savedInstanceState != null) {
+            position = savedInstanceState.getInt("position");
+            score = savedInstanceState.getInt("score");
+            carteValidee = savedInstanceState.getBoolean("carteValidee");
+            scoreAffiche = savedInstanceState.getBoolean("scoreAffiche");
+            tvResultat.setText(savedInstanceState.getString("resultat"));
+            btnValider.setText(savedInstanceState.getString("bouton"));
+        }
 
         afficherCarte();
+
     }
 
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+
+        if (tvResultat == null) {
+            return;
+        }
+
+        outState.putInt("position", position);
+        outState.putInt("score", score);
+        outState.putBoolean("carteValidee", carteValidee);
+        outState.putBoolean("scoreAffiche", scoreAffiche);
+        outState.putString("resultat", tvResultat.getText().toString());
+        outState.putString("bouton", btnValider.getText().toString());
+    }
 
     private void afficherCarte() {
         tvNomPaquet.setText(nom);
