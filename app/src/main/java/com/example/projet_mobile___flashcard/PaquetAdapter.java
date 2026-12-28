@@ -2,7 +2,6 @@ package com.example.projet_mobile___flashcard;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -55,8 +54,8 @@ public class PaquetAdapter extends RecyclerView.Adapter<PaquetAdapter.PaquetView
         holder.tvNombreCarte.setText(context.getString(R.string.nombre_cartes, nbCartes));
 
         // Meilleur score enregistré par la révision (-1 = jamais révisé)
-        SharedPreferences prefs = context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE);
-        int meilleur = prefs.getInt("meilleur_" + paquet.getNom(), -1);
+        int meilleur = context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
+                .getInt("meilleur_" + paquet.getNom(), -1);
         if (meilleur == -1) {
             holder.tvScore.setText(R.string.paquet_nouveau);
         } else {
@@ -64,21 +63,24 @@ public class PaquetAdapter extends RecyclerView.Adapter<PaquetAdapter.PaquetView
         }
 
         // Au clic : on ouvre la révision de ce paquet
-        holder.itemView.setOnClickListener(v -> {
-            // L'Intent ne transporte pas d'objets Carte : on fait 2 tableaux de textes
-            String[] questions = new String[nbCartes];
-            String[] reponses = new String[nbCartes];
-            for (int i = 0; i < nbCartes; i++) {
-                questions[i] = paquet.getCartes().get(i).getQuestion();
-                reponses[i] = paquet.getCartes().get(i).getReponse();
-            }
+        holder.itemView.setOnClickListener(v -> ouvrirRevision(context, paquet));
+    }
 
-            Intent intent = new Intent(v.getContext(), RevisionActivity.class);
-            intent.putExtra(RevisionActivity.EXTRA_NOM, paquet.getNom());
-            intent.putExtra(RevisionActivity.EXTRA_QUESTIONS, questions);
-            intent.putExtra(RevisionActivity.EXTRA_REPONSES, reponses);
-            v.getContext().startActivity(intent);
-        });
+    // L'Intent ne transporte pas d'objets Carte : on fait 2 tableaux de textes
+    private void ouvrirRevision(Context context, Paquet paquet) {
+        ArrayList<Carte> cartes = paquet.getCartes();
+        String[] questions = new String[cartes.size()];
+        String[] reponses = new String[cartes.size()];
+        for (int i = 0; i < cartes.size(); i++) {
+            questions[i] = cartes.get(i).getQuestion();
+            reponses[i] = cartes.get(i).getReponse();
+        }
+
+        Intent intent = new Intent(context, RevisionActivity.class);
+        intent.putExtra(RevisionActivity.EXTRA_NOM, paquet.getNom());
+        intent.putExtra(RevisionActivity.EXTRA_QUESTIONS, questions);
+        intent.putExtra(RevisionActivity.EXTRA_REPONSES, reponses);
+        context.startActivity(intent);
     }
 
     // 3. Nombre de lignes de la liste

@@ -1,6 +1,8 @@
 package com.example.projet_mobile___flashcard;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -27,13 +29,22 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Les 5 paquets d'exemple
-        paquets.addAll(Paquet.creerExemples());
-
         // La liste : un paquet par ligne, de haut en bas
         RecyclerView rvPaquets = findViewById(R.id.rvPaquets);
         rvPaquets.setLayoutManager(new LinearLayoutManager(this));
         adapter = new PaquetAdapter(paquets);
         rvPaquets.setAdapter(adapter);
+
+        Button btnAjouterCarte = findViewById(R.id.btnAjouterCarte);
+        btnAjouterCarte.setOnClickListener(v -> startActivity(new Intent(this, AjoutCarteActivity.class)));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        paquets.clear();
+        paquets.addAll(Paquet.creerExemples());
+        Stockage.chargerDans(this, paquets);
+        adapter.notifyDataSetChanged();
     }
 }
