@@ -1,17 +1,18 @@
 package com.example.projet_mobile___flashcard;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import android.content.SharedPreferences;
 
 public class RevisionActivity extends AppCompatActivity {
     public static final String EXTRA_NOM = "nom";
@@ -24,6 +25,7 @@ public class RevisionActivity extends AppCompatActivity {
     private int position = 0;
     private int score = 0;
 
+    // Vues de l'écran
     private TextView tvNomPaquet;
     private TextView tvCompteur;
     private TextView tvScore;
@@ -31,6 +33,7 @@ public class RevisionActivity extends AppCompatActivity {
     private EditText etReponse;
     private TextView tvResultat;
     private Button btnValider;
+
     private boolean carteValidee = false;
     private boolean scoreAffiche = false;
 
@@ -67,6 +70,8 @@ public class RevisionActivity extends AppCompatActivity {
 
 
         btnValider.setOnClickListener(v -> boutonClique());
+
+
         if (savedInstanceState != null) {
             position = savedInstanceState.getInt("position");
             score = savedInstanceState.getInt("score");
@@ -77,12 +82,13 @@ public class RevisionActivity extends AppCompatActivity {
         }
 
         afficherCarte();
-
     }
+
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+
 
         if (tvResultat == null) {
             return;
@@ -95,6 +101,7 @@ public class RevisionActivity extends AppCompatActivity {
         outState.putString("resultat", tvResultat.getText().toString());
         outState.putString("bouton", btnValider.getText().toString());
     }
+
 
     private void afficherCarte() {
         tvNomPaquet.setText(nom);
@@ -119,6 +126,7 @@ public class RevisionActivity extends AppCompatActivity {
 
     private void valider() {
         String saisie = etReponse.getText().toString().trim();
+
         if (saisie.isEmpty()) {
             Toast.makeText(this, R.string.erreur_votre_reponse_vide, Toast.LENGTH_SHORT).show();
             return;
@@ -133,7 +141,6 @@ public class RevisionActivity extends AppCompatActivity {
         }
         tvScore.setText(getString(R.string.score_actuel, score));
 
-
         carteValidee = true;
         if (position < questions.length - 1) {
             btnValider.setText(R.string.bouton_carte_suivante);
@@ -141,7 +148,6 @@ public class RevisionActivity extends AppCompatActivity {
             btnValider.setText(R.string.bouton_voir_score);
         }
     }
-
 
     private void carteSuivante() {
         position = position + 1;
@@ -152,10 +158,7 @@ public class RevisionActivity extends AppCompatActivity {
         afficherCarte();
     }
 
-
-
     private void voirScore() {
-
         SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
         int ancien = prefs.getInt("meilleur_" + nom, -1);
         if (score > ancien) {
