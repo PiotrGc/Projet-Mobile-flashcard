@@ -5,7 +5,10 @@
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="24dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="16dp">
 
     <TextView
         android:id="@+id/tvNomPaquetItem"
@@ -19,12 +22,17 @@
         android:id="@+id/tvNbCartesItem"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
         tools:text="2 cartes" />
 
     <TextView
         android:id="@+id/tvScoreItem"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
+        android:textStyle="bold"
         tools:text="1/2" />
 
 </LinearLayout>
