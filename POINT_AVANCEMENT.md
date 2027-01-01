@@ -1,9 +1,0 @@
-# Point d'avancement - FlashRévise
-
-| Question | Notre réponse |
-|---|---|
-| Ce qui fonctionne déjà (à montrer sur l'émulateur) | La liste des 5 paquets, avec le nombre de cartes et le meilleur score (« Nouveau » tant qu'un paquet n'a pas été révisé). Un clic sur un paquet ouvre la révision carte par carte : on tape la réponse, l'application dit si elle est juste, le score augmente, puis un écran de fin affiche le score. Le meilleur score de chaque paquet est sauvegardé avec SharedPreferences. Le formulaire refuse un champ vide et enregistre la carte, qui reste après la fermeture de l'application. La carte et le score sont conservés pendant une rotation de l'écran de révision. Les 3 branches sont fusionnées dans main. |
-| Ce qui bloque, ou ce qui inquiète | Aucun plantage connu. Risque identifié : en paysage, les écrans de révision et du formulaire n'ont pas de ScrollView, donc le bouton peut sortir de l'écran. Nous le vérifions sur l'émulateur (voir TESTS.md). |
-| Questions techniques (2 maximum, précises) | 1. En paysage, le bouton « Valider » peut ne plus être visible. Nous pensons entourer le layout d'un ScrollView en gardant l'id main sur la racine : est-ce la bonne solution à notre niveau ? 2. Les cartes ajoutées sont stockées dans un seul texte JSON dans SharedPreferences, et rattachées à leur paquet par le nom du paquet : est-ce acceptable pour la soutenance ? |
-| Prochaine étape | Terminer les tests sur l'émulateur (champ vide, rotation de chaque écran, fermeture et relance), corriger ce qui est trouvé, remettre les commentaires dans le code, puis préparer la démonstration de 3 minutes. |
-| Qui fait quoi d'ici la séance 3 | Rabah : finitions visuelles (marges, tailles de texte, ScrollView) et textes dans strings.xml. Piotr : contraintes techniques restantes. Minh : tests utilisateur sur chaque écran (TESTS.md) et scénario de la démonstration (SCENARIO_DEMO.md). |
