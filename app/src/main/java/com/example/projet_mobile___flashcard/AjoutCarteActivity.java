@@ -39,6 +39,7 @@ public class AjoutCarteActivity extends AppCompatActivity {
         String reponse = etReponse.getText().toString().trim();
         String paquet = spPaquet.getSelectedItem().toString();
 
+        // Champs obligatoires
         if (question.isEmpty()) {
             Toast.makeText(this, R.string.erreur_question_vide, Toast.LENGTH_SHORT).show();
             return;

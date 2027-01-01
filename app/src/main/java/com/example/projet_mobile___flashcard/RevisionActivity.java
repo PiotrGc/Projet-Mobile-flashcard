@@ -72,6 +72,7 @@ public class RevisionActivity extends AppCompatActivity {
         btnValider.setOnClickListener(v -> boutonClique());
 
 
+        // Reprise après une rotation
         if (savedInstanceState != null) {
             position = savedInstanceState.getInt("position");
             score = savedInstanceState.getInt("score");
@@ -161,6 +162,7 @@ public class RevisionActivity extends AppCompatActivity {
     private void voirScore() {
         SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
         int ancien = prefs.getInt("meilleur_" + nom, -1);
+        // On garde seulement le meilleur score
         if (score > ancien) {
             prefs.edit().putInt("meilleur_" + nom, score).apply();
         }

@@ -19,6 +19,7 @@ public class Paquet {
         return cartes;
     }
 
+    // Paquets de départ de l'application
     public static ArrayList<Paquet> creerExemples() {
         ArrayList<Carte> cartesJava = new ArrayList<>();
         cartesJava.add(new Carte("Quel mot-clé permet à une classe d'hériter d'une autre classe ?", "extends"));

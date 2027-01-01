@@ -9,6 +9,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+// Sauvegarde des cartes ajoutées
 public class Stockage {
     private static final String PREFS = "app_prefs";
     private static final String CLE_CARTES = "cartes";
@@ -27,6 +28,7 @@ public class Stockage {
         enregistrer(context, tableau);
     }
 
+    // Remet les cartes sauvegardées dans leurs paquets
     public static void chargerDans(Context context, ArrayList<Paquet> paquets) {
         JSONArray tableau = lire(context);
         try {
